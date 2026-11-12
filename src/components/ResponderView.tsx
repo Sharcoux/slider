@@ -66,7 +66,7 @@ const ResponderView = React.forwardRef<RN.View, Props>((props, ref) => {
   const eventToValue = useEvent((event: RN.GestureResponderEvent) => {
     // We could simplify this code if this bug was solved:
     // https://github.com/Sharcoux/slider/issues/18#issuecomment-877411645
-    const { pageX, pageY, locationX, locationY } = event.nativeEvent
+    const { pageX = 0, pageY = 0, locationX = 0, locationY = 0 } = event.nativeEvent
     const x = RN.Platform.OS === 'web' ? locationX : (pageX - originPageLocation.current.pageX)
     const y = RN.Platform.OS === 'web' ? locationY : (pageY - originPageLocation.current.pageY)
     let offset = isVertical ? y : x
